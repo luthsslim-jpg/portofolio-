@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Luthfy Salim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #001f3f;
+            --secondary-dark: #002d5a;
+            --bg-light: #f4f6f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --accent-blue: #007bff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Menghilangkan highlight biru saat disentuh di HP */
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigasi Atas */
+        header {
+            background-color: var(--primary-dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 10px; /* Area sentuh lebih besar */
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-light);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        /* Layout Utama */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        /* Sidebar Kiri */
+        .sidebar {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            width: 320px;
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .profile-section {
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .profile-section h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .profile-section .title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .profile-section .desc {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .sidebar-section h3 {
+            font-size: 16px;
+            border-bottom: 1px solid #334e68;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+        }
+
+        .contact-list, .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Fitur Sentuh Kontak */
+        .contact-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .contact-item a:active {
+            background: var(--secondary-dark); /* Feedback visual saat ditekan di HP */
+        }
+
+        .contact-item i {
+            font-size: 20px;
+            color: var(--accent-blue);
+            width: 25px;
+        }
+
+        .info-item {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            color: #829ab1;
+        }
+
+        /* Konten Utama Kanan */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            background: #fff;
+        }
+
+        .section-card {
+            background: #fff;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+        }
+
+        .about-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            line-height: 1.6;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Grid untuk Keahlian & Software */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1-fraction));
+            gap: 15px;
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 15px 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-item i {
+            font-size: 24px;
+            color: var(--secondary-dark);
+        }
+
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+        }
+
+        .software-item {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .software-item img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+
+        /* Grid Dua Kolom (Pengalaman & Organisasi) */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .sub-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .sub-card img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .sub-card-info h4 {
+            font-size: 14px;
+            color: var(--primary-dark);
+        }
+        .sub-card-info p {
+            font-size: 12px;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+        .sub-card-info span {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* Project Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .project-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .project-info h4 {
+            font-size: 14px;
+            color: var(--accent-blue);
+            margin-bottom: 5px;
+        }
+
+        .project-info p {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: #829ab1;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: auto;
+        }
+
+        /* RESPONSIVE LAYOUT (UNTUK LAYAR SENTUH / HP) */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .two-column-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none; /* Menyembunyikan menu di desktop, bisa dikembangkan dengan Hamburger menu jika perlu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">LUTHFY SALIM</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#">Tentang Saya</a></li>
+                <li><a href="#">Keahlian</a></li>
+                <li><a href="#">Pengalaman</a></li>
+                <li><a href="#">Projek</a></li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="profile-section">
+                <img src="https://via.placeholder.com/150" alt="Luthfy Salim" class="profile-img">
+                <h1>LUTHFY SALIM</h1>
+                <span class="title">Teknisi / Engineer</span>
+                <p class="desc">Lulusan SMK Jurusan Mekatronika. Siap bekerja dan berkembang di bidang teknik.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>KONTAK</h3>
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <a href="https://wa.me/6289616130800" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WA</strong>
+                                0896-1613-0800
+                            </div>
+                        </a>
+                    </li>
+                    <li class="contact-item">
+                        <a href="https://instagram.com/luthhhh._" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                            <div>
+                                <strong>Instagram</strong>
+                                luthhhh._
+                            </div>
+                        </a>
+                    </li>
+                    <li class="contact-item">
+                        <a href="mailto:luthhh15@gmail.com">
+                            <i class="far fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                luthhh15@gmail.com
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>DATA DIRI</h3>
+                <ul class="info-list">
+                    <li class="info-item"><strong>Tempat, Tanggal Lahir</strong>15 Agustus 2008</li>
+                    <li class="info-item"><strong>Alamat</strong>Jl. durian 04/02 Wates, Ngaliyan, Semarang, Jawa Tengah</li>
+                    <li class="info-item"><strong>Kewarganegaraan</strong>Indonesia</li>
+                    <li class="info-item"><strong>Status</strong>Belum Menikah</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>PENDIDIKAN</h3>
+                <ul class="info-list">
+                    <li class="info-item"><strong>SMK - Mekatronika</strong>(2023 - 2026)</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section class="section-card">
+                <div class="section-title"><i class="fas fa-user"></i> TENTANG SAYA</div>
+                <div class="about-box">
+                    <p>Saya adalah lulusan SMK jurusan Mekatronika yang memiliki minat besar di bidang teknik. Saya memiliki kemampuan teknis yang kuat, mampu bekerja secara mandiri maupun dalam tim, serta siap belajar hal baru untuk terus berkembang dan memberikan kontribusi terbaik bagi perusahaan.</p>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-title"><i class="fas fa-tools"></i> KEAHLIAN TEKNIS</div>
+                <div class="skills-grid">
+                    <div class="skill-item"><i class="fas fa-fire"></i>Welding</div>
+                    <div class="skill-item"><i class="fas fa-hard-hat"></i>Grinding</div>
+                    <div class="skill-item"><i class="fas fa-bolt"></i>Kontrol Motor</div>
+                    <div class="skill-item"><i class="fas fa-drafting-compass"></i>Gambar Teknik</div>
+                    <div class="skill-item"><i class="fas fa-wrench"></i>Hand Tools</div>
+                    <div class="skill-item"><i class="fas fa-ruler"></i>Alat Ukur</div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-title"><i class="fas fa-laptop-code"></i> PENGUASAAN SOFTWARE</div>
+                <div class="software-grid">
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/microsoft-word.png" alt="Word"><br>Word</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/microsoft-excel.png" alt="Excel"><br>Excel</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/microsoft-powerpoint.png" alt="PP"><br>PowerPoint</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/settings.png" alt="Mastercam"><br>Mastercam</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/console.png" alt="Mach3mill"><br>Mach3mill</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/gauge.png" alt="Simurelay"><br>Simurelay</div>
+                    <div class="software-item"><img src="https://img.icons8.com/color/48/canva.png" alt="Canva"><br>Canva</div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-title"><i class="fas fa-brain"></i> SOFT SKILL</div>
+                <div class="skills-grid">
+                    <div class="skill-item"><i class="fas fa-calendar-check"></i>Disiplin</div>
+                    <div class="skill-item"><i class="fas fa-user-shield"></i>Tanggung Jawab</div>
+                    <div class="skill-item"><i class="fas fa-search"></i>Ketelitian</div>
+                </div>
+            </section>
+
+            <div class="two-column-grid">
+                <section class="section-card">
+                    <div class="section-title"><i class="fas fa-briefcase"></i> PENGALAMAN</div>
+                    <div class="sub-card">
+                        <img src="https://via.placeholder.com/50" alt="Logo">
+                        <div class="sub-card-info">
+                            <h4>PT Koperasi Karyawan Nasmoco</h4>
+                            <p>Magang</p>
+                            <span>November 2025 - April 2026</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-card">
+                    <div class="section-title"><i class="fas fa-users"></i> ORGANISASI</div>
+                    <div class="sub-card">
+                        <img src="https://via.placeholder.com/50" alt="Logo">
+                        <div class="sub-card-info">
+                            <h4>Rohis Pesantren</h4>
+                            <span>2023 - 2026</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="section-card">
+                <div class="section-title"><i class="fas fa-project-diagram"></i> PROJEK</div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <img src="https://via.placeholder.com/100" alt="Panel Kontrol">
+                        <div class="project-info">
+                            <h4>Panel Kontrol Motor 3 Phase (Forward-Reverse)</h4>
+                            <p>Merancang dan merakit panel kontrol motor 3 phase dengan sistem forward-reverse menggunakan kontaktor, overload, MCB, dan push button.</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://via.placeholder.com/100" alt="Dudukan AC">
+                        <div class="project-info">
+                            <h4>Dudukan AC Outdoor</h4>
+                            <p>Merancang dan membuat dudukan AC outdoor dari bahan besi hollow dengan fokus pada kekuatan, presisi, dan kestabilan konstruksi.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        © 2026 Luthfy Salim. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
